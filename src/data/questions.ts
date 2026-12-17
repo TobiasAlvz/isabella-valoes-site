@@ -1,5 +1,5 @@
 export const questions = [
-  { question: "Preciso ir ao escritório?", answer: "Não. Você pode iniciar o atendimento pelo WhatsApp. Se preferir conversar pessoalmente, temos unidades em Serra Talhada e Arcoverde." },
+  { question: "Moro em outro estado. Posso ser atendido?", answer: "Sim! Atendemos online em todo o Brasil. Você pode iniciar a conversa pelo WhatsApp sem precisar ir ao escritório. Se preferir atendimento presencial, temos unidades em Serra Talhada e Arcoverde (PE)." },
   { question: "O INSS negou meu benefício. E agora?", answer: "Guarde a carta de decisão e a data em que a recebeu. No Meu INSS, consulte o pedido e baixe os documentos disponíveis. Isso ajuda a entender o motivo da negativa e os caminhos possíveis." },
   { question: "Trabalhei na roça sem carteira. Posso me aposentar?", answer: "O trabalho rural pode contar para a aposentadoria, inclusive em regime de economia familiar. Documentos da terra, da atividade agrícola e registros da época ajudam a demonstrar esse trabalho." },
   { question: "Nunca contribuí. Posso receber BPC?", answer: "Sim, é possível. O BPC não exige contribuição ao INSS. É voltado a idosos a partir de 65 anos e pessoas com deficiência que atendam às condições legais, inclusive de renda." },

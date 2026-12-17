@@ -1,4 +1,6 @@
-import { ArrowRight, MessageCircle, Scale, MapPin } from "lucide-react";
+import { ArrowRight, MessageCircle, Scale, Globe } from "lucide-react";
+
+import { contact } from "../../data/contact";
 
 export default function About() {
   return <section className="iv-section iv-about-section">
@@ -13,7 +15,7 @@ export default function About() {
         <ul className="iv-about-points">
           <li><MessageCircle aria-hidden="true" size={20} /> Conversa em português claro</li>
           <li><Scale aria-hidden="true" size={20} /> Análise do histórico e dos documentos</li>
-          <li><MapPin aria-hidden="true" size={20} /> Presencial ou online</li>
+          <li><Globe aria-hidden="true" size={20} /> {contact.coverage}</li>
         </ul>
         <a className="iv-text-link" href="/escritorio">Conheça o escritório <ArrowRight size={18} aria-hidden="true" /></a>
       </div>

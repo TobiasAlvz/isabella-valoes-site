@@ -20,11 +20,11 @@ export default function PageMetadata() {
   const { pathname } = useLocation();
   const service = services.find(item => pathname === `/atuacao/${item.slug}`);
   const title = `Isabella Valões Advocacia | ${service?.title ?? titles[pathname] ?? "Página não encontrada"}`;
-  const description = service?.short ?? (pathname === "/"
-    ? "Orientação em Direito Previdenciário. Atendimento presencial e online em Serra Talhada e Arcoverde."
-    : pathname === "/contato"
-      ? "Canais de atendimento da Isabella Valões Advocacia em Serra Talhada e Arcoverde."
-      : `${titles[pathname] ?? "Página não encontrada"} — Isabella Valões Advocacia.`);
+  const description = service
+    ? `${service.short} Atendimento online em todo o Brasil — Isabella Valões Advocacia.`
+    : pathname === "/" || pathname === "/contato"
+      ? "Isabella Valões Advocacia. Direito Previdenciário, atendimento online em todo o Brasil e presencial em Serra Talhada e Arcoverde (PE)."
+      : `${titles[pathname] ?? "Página não encontrada"} — Isabella Valões Advocacia.${publicRoutes.some(path => path === pathname) && pathname !== "/politica-de-privacidade" ? " Atendimento online em todo o Brasil." : ""}`;
 
   useEffect(() => {
     document.title = title;

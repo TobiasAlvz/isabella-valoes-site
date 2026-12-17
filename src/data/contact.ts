@@ -7,6 +7,8 @@ const serraPlaceId = GOOGLE_PLACE_ID;
 export const contact = {
   attorney: "Isabella Victória Silva Valões",
   registration: "OAB/PE 61.641",
+  coverage: "Atendimento online em todo o Brasil",
+  inPerson: "Presencial em Serra Talhada e Arcoverde (PE)",
   whatsappUrl: "https://wa.me/5587991388383",
   whatsappLabel: "(87) 9 9138-8383",
   email: "isabellavaloesadv@gmail.com",

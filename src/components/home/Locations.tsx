@@ -18,7 +18,8 @@ export function LocationsGrid() {
 export default function Locations() {
   return <section className="iv-section iv-locations-section" id="unidades">
     <div className="iv-container">
-      <div className="iv-section-heading"><h2 className="iv-section-title">Onde estamos</h2><ContactLink label="Falar com a equipe" /></div>
+      <div className="iv-section-heading"><h2 className="iv-section-title">Nossas unidades presenciais</h2><ContactLink label="Falar com a equipe" /></div>
+      <p className="iv-location-intro">Atendimento presencial em Pernambuco e online em qualquer estado do Brasil.</p>
       <LocationsGrid />
       <GoogleReviews />
     </div>

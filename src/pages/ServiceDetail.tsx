@@ -1,6 +1,7 @@
 import { useParams } from "react-router-dom";
-import { ArrowLeft, ArrowUpRight, Check, FileText } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Check, FileText, Globe } from "lucide-react";
 import { services } from "../data/services";
+import { contact } from "../data/contact";
 import ContactLink from "../components/ui/ContactLink";
 import NotFound from "./NotFound";
 
@@ -16,7 +17,7 @@ export default function ServiceDetail() {
         <span className="iv-service-icon"><Icon size={30} aria-hidden="true" /></span>
         <h1 className="iv-page-title">{service.title}</h1>
         <p className="iv-lead">{service.description}</p>
-        <ContactLink label="Falar com o escritório" />
+        <div className="iv-guide-contact"><ContactLink label="Falar com o escritório" /><span><Globe size={19} aria-hidden="true" /> {contact.coverage}</span></div>
       </div>
       <div className="iv-guide-grid">
         <section className="iv-guide-card"><h2>Em quais situações?</h2><ul>{service.points.map(point => <li key={point}><Check size={19} aria-hidden="true" />{point}</li>)}</ul></section>

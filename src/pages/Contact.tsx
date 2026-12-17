@@ -1,4 +1,4 @@
-import { Download, AtSign, Mail } from "lucide-react";
+import { Download, AtSign, Mail, Globe } from "lucide-react";
 import { contact } from "../data/contact";
 import ContactLink from "../components/ui/ContactLink";
 import { GoogleReviews, LocationsGrid } from "../components/home/Locations";
@@ -7,6 +7,7 @@ export default function ContactPage() {
   return <section className="iv-page iv-soft">
     <div className="iv-container">
       <h1 className="iv-page-title">Fale com a gente.</h1>
+      <div className="iv-national-contact"><span className="iv-national-contact-icon"><Globe size={26} strokeWidth={1.8} aria-hidden="true" /></span><div><h2>{contact.coverage}</h2><p>Onde quer que você esteja, comece pelo WhatsApp. Se preferir o atendimento presencial, visite nossas unidades em Pernambuco.</p></div></div>
       <div className="iv-contact-grid">
         <article className="iv-location-card">
           <h2>Contato</h2>
@@ -21,7 +22,7 @@ export default function ContactPage() {
           <a href="/marca/cartao.webp" download="cartao-isabella-valoes.webp" className="iv-text-link"><Download size={18} aria-hidden="true" /> Baixar cartão do escritório</a>
         </article>
       </div>
-      <h2 className="iv-section-title iv-contact-heading">Nossas unidades</h2>
+      <h2 className="iv-section-title iv-contact-heading">Nossas unidades presenciais</h2>
       <LocationsGrid />
       <GoogleReviews />
     </div>

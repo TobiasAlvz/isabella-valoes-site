@@ -125,3 +125,11 @@ Referências para manutenção:
 - **Apresentação independente:** execute `VITE_INDEXABLE=false VITE_PORTABLE_PREVIEW=true npm run build -- --outDir /tmp/iv-presentation-build` e `node scripts/pack-presentation.mjs /tmp/iv-presentation-build isabella-valoes-apresentacao.html`. Abra o HTML salvo diretamente no Chrome ou Edge. Todas as rotas, fontes e artes estão incluídas no arquivo. O mapa do Google e os links externos dependem de Internet. A prévia usa o mapa oficial e não consulta a API faturável.
 - Validação desta versão: lint e build aprovados, 19 rotas em 5 larguras, 5 testes do servidor de avaliações, interface de avaliações testada com fixtures em 4 larguras, 10 varreduras automatizadas de acessibilidade sem violações detectadas. A apresentação local foi testada no Chromium, inclusive navegação por benefícios, contato, menu mobile, WhatsApp e presença do iframe oficial; carregamento efetivo do mapa depende da conexão e das permissões do navegador.
 - Código pronto para implantação; a versão Vercel existente ainda não foi alterada por falta de acesso de escrita ao repositório e à hospedagem.
+
+## Versão 6 — atendimento nacional
+
+- O destaque “Atendimento online em todo o Brasil” está na primeira tela, antes dos botões de contato, em desktop e mobile.
+- Cobertura nacional reforçada em benefícios, guias, escritório, equipe, atendimento, contato, FAQ, rodapé e metadados da página; unidades físicas identificadas separadamente em Serra Talhada e Arcoverde (PE).
+- Mantidos identidade visual, rotas, fontes locais, imagens oficiais, WhatsApp flutuante, Instagram, Google Maps, API opcional de avaliações e configurações Vercel.
+- Validação: lint, TypeScript, build, 19 rotas (19 × 5 larguras no Chromium), menu mobile, WhatsApp, FAQ, Google e 5 testes da API de avaliações. Testes de interface das avaliações em 4 larguras e 10 verificações automáticas de acessibilidade sem violações detectadas. Inspeção visual da primeira tela em desktop e celular.
+- A publicação permanece sob responsabilidade da implantação Vercel; a chave de servidor da Places API continua necessária para apresentar os textos dos comentários do Google.
