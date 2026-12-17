@@ -1,6 +1,8 @@
+import { GOOGLE_PLACE_ID } from "./google";
+
 const mapsBase = "https://www.google.com/maps/search/?api=1";
 const serraQuery = encodeURIComponent("Isabella Valões Advocacia, Rua do Caroá, 84, Serra Talhada, PE, Brasil");
-const serraPlaceId = "ChIJZX01w4MXpwcR6JYsUhNvr4g";
+const serraPlaceId = GOOGLE_PLACE_ID;
 
 export const contact = {
   attorney: "Isabella Victória Silva Valões",

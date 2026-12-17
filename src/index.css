@@ -313,3 +313,42 @@ a { text-decoration: none; }
   .iv-hero-art-caption { bottom: 2%; }
   .iv-hero-image { inset: -5% 1% 8%; }
 }
+
+/* Reviews: real Google content, visually distinct from the site's editorial copy. */
+.iv-reviews { margin-top: 26px; padding: clamp(19px, 3.2vw, 32px); background: #fff; color: var(--navy); border: 1px solid #e3d6c5; border-radius: 13px; box-shadow: 0 8px 35px #3d292b0b; }
+.iv-reviews-header { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; }
+.iv-reviews-header h3 { font-family: var(--serif); font-size: clamp(1.5rem, 3.5vw, 2rem); margin: 2px 0 5px; line-height: 1.25; }
+.iv-review-source { font-family: Arial, sans-serif; font-size: 13px; font-weight: 400; color: #5e5e5e; margin: 0; white-space: nowrap; }
+.iv-review-subtitle, .iv-review-order, .iv-reviews-footnote { font-size: .91rem; color: var(--muted); margin: 5px 0 0; line-height: 1.6; }
+.iv-review-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 22px 0 8px; padding-top: 20px; border-top: 1px solid var(--border); }
+.iv-review-summary strong { font-family: var(--serif); font-size: 2.7rem; line-height: 1; }
+.iv-review-stars { display: inline-flex; align-items: center; gap: 3px; color: #a96718; flex: none; }
+.iv-review-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 18px 0; align-items: start; }
+.iv-review-card { border: 1px solid #e7e1d9; background: #fdfbf8; border-radius: 10px; padding: 19px; min-width: 0; overflow-wrap: anywhere; }
+.iv-review-author { display: flex; gap: 11px; align-items: center; margin-bottom: 12px; }
+.iv-review-author img, .iv-review-avatar { display: grid; place-items: center; flex: 0 0 46px; width: 46px; height: 46px; border-radius: 50%; object-fit: cover; background: #e9d9c4; color: #563b20; font-weight: 700; }
+.iv-review-name { font-weight: 600; font-size: .97rem; line-height: 1.3; }
+a.iv-review-name:hover { text-decoration: underline; }
+.iv-review-time { font-size: .82rem; color: var(--muted); margin: 4px 0 0; }
+.iv-review-text { color: var(--navy); font-size: .96rem; line-height: 1.65; margin: 12px 0 4px; white-space: pre-wrap; }
+.iv-review-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 9px; }
+.iv-review-links .iv-text-link { font-size: .84rem; }
+.iv-review-report, .iv-reviews-footnote a { font-size: .83rem; color: var(--muted); text-decoration: underline; }
+.iv-review-fallback { margin-top: 21px; border-top: 1px solid var(--border); padding-top: 19px; }
+.iv-review-map-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: #f9f5ef; padding: 15px; border-radius: 8px; }
+.iv-google-embed { display: block; border: 0; border-radius: 8px; width: 100%; height: 340px; margin: 14px 0; background: #eeeeea; }
+.iv-reviews-footnote { border-top: 1px solid var(--border); padding-top: 12px; }
+.iv-floating-whatsapp { position: fixed; z-index: 19; right: max(22px, env(safe-area-inset-right)); bottom: max(22px, env(safe-area-inset-bottom)); display: grid; place-items: center; width: 64px; height: 64px; color: #fff; background: #008d4c; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 5px 20px #12382648; text-decoration: none; transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease; touch-action: manipulation; }
+.iv-floating-whatsapp:hover { background: #006f3c; box-shadow: 0 7px 24px #12382670; transform: translateY(-3px); }
+.iv-floating-whatsapp:focus-visible { outline: 3px solid #152635; outline-offset: 4px; box-shadow: 0 0 0 3px white; }
+.iv-whatsapp-icon { display: grid; place-items: center; position: relative; width: 35px; height: 35px; }
+.iv-whatsapp-phone { position: absolute; top: 8px; left: 9px; }
+.iv-footer { padding-bottom: max(94px, calc(env(safe-area-inset-bottom) + 80px)); }
+@media (max-width: 1000px) { .iv-review-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 650px) {
+  .iv-review-grid { grid-template-columns: minmax(0, 1fr); }
+  .iv-reviews-header .iv-button, .iv-review-map-header .iv-button { width: 100%; }
+  .iv-google-embed { height: 295px; }
+  .iv-floating-whatsapp { width: 58px; height: 58px; right: max(13px, env(safe-area-inset-right)); bottom: max(13px, env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) { .iv-floating-whatsapp { transition: none; } .iv-floating-whatsapp:hover { transform: none; } }

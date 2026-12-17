@@ -1,4 +1,4 @@
-# Isabella Valões Advocacia — versão visual 3
+# Isabella Valões Advocacia — versão 4 — WhatsApp e avaliações
 
 Site institucional em português, com foco em Direito Previdenciário e atendimento simples. Base: projeto React + TypeScript + Vite + Tailwind fornecido pelo escritório. Esta versão preserva as rotas e funcionalidades existentes e aplica uma identidade visual própria em azul-marinho, dourado e creme.
 
@@ -16,6 +16,7 @@ Para conferir o projeto e gerar os arquivos de distribuição:
 ```powershell
 npm run lint
 npm run test:routes
+npm run test:reviews
 npm run build
 npm run preview
 ```
@@ -35,6 +36,8 @@ npm run preview
 - `vite.config.ts`: configuração de build e indexação opt-in.
 - `vercel.json`: rewrite SPA e cabeçalhos básicos de segurança.
 - `scripts/check-routes.mjs`: teste automatizado de renderização das rotas.
+- `api/reviews.ts` e `server/google-reviews.ts`: endpoint da Vercel e integração server-side do Google Places API (New).
+- `scripts/check-reviews.mjs`: teste automatizado de integração usando dados sintéticos apenas durante o teste.
 
 ## Publicação na Vercel
 
@@ -57,14 +60,32 @@ npm run build
 
 Nenhuma mudança foi enviada ao GitHub nem publicada nesta sessão.
 
+## Ativar os comentários do Google dentro do site
+
+**O WhatsApp e o mapa incorporado não exigem chave nova.** O Google Places API (New) exige uma chave de API válida e uma conta de faturamento. A chave não deve ser enviada por mensagem, inserida no frontend nem gravada no GitHub.
+
+1. No Google Cloud Console, use um projeto autorizado pelo escritório, vincule o faturamento, habilite **Places API (New)**, crie uma chave restrita à Places API (New) e configure limites de uso e alertas de orçamento. A leitura de comentários está no SKU Place Details Enterprise + Atmosphere; pode gerar custos. Um alerta de orçamento não interrompe automaticamente cobranças: configure quotas e, se disponível, regras de rate limiting da Vercel para `/api/reviews`.
+2. Nas variáveis de ambiente do projeto Vercel, adicione **GOOGLE_PLACES_API_KEY** com a chave secreta e **GOOGLE_REVIEWS_ENABLED=true**. Não utilize prefixo `VITE_` para a chave. Confirme que a responsável pelo escritório aprovou a publicação de avaliações de clientes, considerando as regras de publicidade da OAB.
+3. Faça novo deploy. Ao entrar na seção, o servidor consulta os dados do perfil oficial e apresenta os comentários disponíveis. Sem chave, com a opção desabilitada ou em caso de erro, o mapa oficial e o link direto continuam disponíveis. O mapa não exibe necessariamente os textos completos das avaliações.
+4. Para teste local, copie `.env.example` para `.env.local` e preencha as variáveis de servidor. Vite dev e preview incluem middleware de teste. Nunca comite `.env.local`.
+
+A chave não foi fornecida, e não houve consulta real da API faturável ou deploy neste ambiente. Os testes do endpoint foram executados com respostas sintéticas e fallback real do servidor sem chave. Foram incluídas restrições de requisição, timeout e resposta no-store, mas estas não substituem limites de faturamento/rate limiting nem auditoria de segurança. A exibição em produção precisa ser validada com a configuração autorizada.
+
+Referências:
+- https://developers.google.com/maps/documentation/places/web-service/place-details
+- https://developers.google.com/maps/documentation/places/web-service/policies
+- https://developers.google.com/maps/documentation/places/web-service/usage-and-billing
+- https://deoab.oab.org.br/pages/materia/1026057
+
 ## Identidade e integrações reais
 
 - Artes fornecidas pelo escritório e identidade em tons originais. Não foram criadas fotografias falsas nem copiados retratos de clientes.
 - Instagram oficial consultado diretamente no perfil público em 16/12/2026. Links para o perfil e destaques Benefícios, Dúvidas e Equipe. O acesso aos destaques pode depender de login. Não há integração de feed nem cópia de fotografias; o acesso ocorre no Instagram.
 - Número de OAB/PE 61.641, constante do material institucional fornecido e encontrado em publicações judiciais públicas. Nome profissional no rodapé e na página equipe.
-- Google: perfil de Serra Talhada por Place ID ChIJZX01w4MXpwcR6JYsUhNvr4g, com acesso às avaliações diretamente no Google. Não são exibidos depoimentos nem notas estáticas, não existe API de Places nem widget. O mapa de Arcoverde usa pesquisa do endereço informado; perfil de avaliações daquela unidade não verificado.
+- Google: perfil de Serra Talhada por Place ID ChIJZX01w4MXpwcR6JYsUhNvr4g. Conferido diretamente no Google Maps em 16/12/2026 (5,0 e 291 avaliações naquele momento). O site não fixa esses números no conteúdo. Na página inicial e em Contato, exibe a incorporação oficial do mapa, carregada sob demanda quando a seção entra na área próxima do viewport, e permite ocultá-la. Com a integração Places API (New) habilitada, exibe nota, quantidade e até 5 avaliações retornadas pelo Google, em ordem de relevância, com autores e links de origem. Não mantém cópias estáticas dos comentários. O mapa de Arcoverde usa pesquisa do endereço informado; perfil de avaliações daquela unidade não verificado.
+- WhatsApp flutuante verde em todas as rotas, com destino ao número oficial (87) 9 9138-8383.
 - Contato por WhatsApp, e-mail, Instagram e mapas. QR do cartão oficial decodifica para o mesmo WhatsApp.
-- O site não possui formulários de coleta, cadastro, analytics ou scripts de redes sociais incorporados. O aviso de privacidade descreve este site, não todo o tratamento do escritório. Seu conteúdo não equivale a auditoria jurídica de conformidade.
+- O site não possui formulários de coleta, cadastro ou analytics próprios. A incorporação oficial do Google Maps e avatares públicos podem carregar recursos de terceiros; o aviso de privacidade foi atualizado. O aviso de privacidade descreve este site, não todo o tratamento do escritório. Seu conteúdo não equivale a auditoria jurídica de conformidade.
 - Conteúdos sobre benefícios são informativos, sem promessas de concessão.
 
 Referências para manutenção:
@@ -80,6 +101,7 @@ Referências para manutenção:
 1. Revisão inicial: correção de rotas, links provisórios, centralização de contatos e base de segurança.
 2. Site simples: nova estrutura de benefícios, linguagem popular, imagens oficiais, dúvidas e unidades.
 3. Redesign: cabeçalho escuro, hero com escudo oficial, dourado metálico, cards com hierarquia visual, seções editoriais, animações leves, links do Instagram, OAB identificada, aviso de privacidade atualizado, fontes latinas locais e indexação controlada.
+4. WhatsApp flutuante, mapa oficial incorporado e integração opcional para avaliações do Google, com controle de credenciais e fallback.
 
 ## Validação
 
@@ -89,5 +111,8 @@ Referências para manutenção:
 - Chromium local: 19 rotas × 5 larguras (320, 375, 768, 1024 e 1440 px), sem rolagem horizontal, falha de imagem detectada, erro JavaScript ou link provisório. H1 e meta description únicos. Menu mobile, Escape, navegação de benefício, FAQ e URL do Google verificados.
 - Axe-core: nenhum apontamento automático das regras WCAG 2/2.1/2.2 A/AA disponíveis selecionadas em 5 páginas × 2 larguras (375 e 1440 px), após correção do nome acessível dos links da marca. Isso não equivale a uma auditoria completa.
 - Inspeção visual em desktop e mobile. Movimento reduzido respeitado por CSS e pelo observador; textos visíveis independentemente de animações.
-- Build final de homologação: cerca de 768 KB descompactados, incluindo fontes locais e imagens.
+- Build final de homologação: cerca de 780 KB descompactados, incluindo fontes locais e imagens.
+- Testes de avaliações: 5 casos de servidor aprovados; status desabilitado sem chave, preservação de avaliações e ordenação, chave não incluída na URL/resposta, erro de terceiro e bloqueio de solicitações simples externas. Interface com respostas sintéticas em 4 larguras aprovada, incluindo presença de avaliação desfavorável, texto escapado e controle do mapa. Nenhum depoimento de teste aparece na publicação.
 - Não auditados: análise integral de segurança e dependências, verificação completa WCAG por usuários, Core Web Vitals em produção, entrega externa das páginas e cabeçalhos finais na Vercel, disponibilidade futura de links de terceiros, conformidade legal integral.
+
+- Auditoria das dependências: tentativa de `npm audit --omit=dev` excedeu o limite de tempo sem resultado; a análise de vulnerabilidades de dependências continua pendente.

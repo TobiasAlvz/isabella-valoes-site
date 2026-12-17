@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
+import FloatingWhatsApp from "./components/layout/FloatingWhatsApp";
 import Hero from "./components/home/Hero";
 import About from "./components/home/About";
 import Services from "./components/home/Services";
@@ -45,5 +46,6 @@ export default function App() {
       </Routes>
     </main>
     <Footer />
+    <FloatingWhatsApp />
   </>;
 }

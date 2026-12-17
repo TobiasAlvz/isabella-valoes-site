@@ -14,6 +14,7 @@ try {
     assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1, path + ': H1');
     assert.ok(!html.includes('href="#"'), path + ': placeholder link');
     assert.ok(html.includes('OAB/PE 61.641'), path + ': identificação profissional');
+    assert.ok(html.includes('iv-floating-whatsapp') && html.includes('https://wa.me/5587991388383'), path + ': WhatsApp flutuante');
     if (path === '/') {
       assert.ok(html.includes('https://www.instagram.com/isabellavaloes.adv/') && html.includes('18072152815945815'), 'Instagram');
       assert.ok(html.includes('ChIJZX01w4MXpwcR6JYsUhNvr4g'), 'Perfil Google');

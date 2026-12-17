@@ -1,6 +1,8 @@
-import { ArrowUpRight, MapPin, Search } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { contact } from "../../data/contact";
 import ContactLink from "../ui/ContactLink";
+import GoogleReviews from "./GoogleReviews";
+export { default as GoogleReviews } from "./GoogleReviews";
 
 export function LocationsGrid() {
   return <div className="iv-location-grid">
@@ -10,16 +12,6 @@ export function LocationsGrid() {
       <address>{unit.address}<br />{unit.district}<br />{unit.city} — {unit.state}</address>
       <a href={unit.mapUrl} target="_blank" rel="noopener noreferrer" className="iv-text-link">Ver no mapa <ArrowUpRight size={18} aria-hidden="true" /></a>
     </article>)}
-  </div>;
-}
-
-export function GoogleReviews() {
-  return <div className="iv-google-row">
-    <div className="iv-google-copy">
-      <span className="iv-google-icon"><Search size={26} aria-hidden="true" /></span><div><h3>Avaliações no Google</h3>
-      <p>Veja o perfil de Serra Talhada e as avaliações publicadas diretamente no Google.</p></div>
-    </div>
-    <a className="iv-button iv-button-secondary" href={contact.googleProfile} target="_blank" rel="noopener noreferrer">Ver avaliações no Google <ArrowUpRight size={19} aria-hidden="true" /></a>
   </div>;
 }
 
