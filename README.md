@@ -1,15 +1,18 @@
-# Isabella Valões Advocacia
+# Isabella Valões Advocacia — versão visual 3
 
-Revisão técnica inicial — homologação, não publicar em produção sem aprovação.
-Base original: ZIP do repositório TobiasAlvz/isabella-valoes-site, commit cc799a5f815c0e0e2a531c843c1321c2794c40f5.
+Site institucional em português, com foco em Direito Previdenciário e atendimento simples. Base: projeto React + TypeScript + Vite + Tailwind fornecido pelo escritório. Esta versão preserva as rotas e funcionalidades existentes e aplica uma identidade visual própria em azul-marinho, dourado e creme.
 
 ## Executar no Windows (PowerShell)
-Use Node.js 24 (testado com 24.24.0). Abra a pasta do projeto no VS Code.
+
+Abra a pasta do projeto no VS Code. Use Node.js 24 (testado em 24.24.0).
+
 ```powershell
 npm ci
 npm run dev
 ```
-Validação:
+
+Para conferir o projeto e gerar os arquivos de distribuição:
+
 ```powershell
 npm run lint
 npm run test:routes
@@ -17,45 +20,74 @@ npm run build
 npm run preview
 ```
 
-## Revisão 1
-- Preservação do design e da stack React/TypeScript/Vite/Tailwind.
-- Destinos corrigidos de escritório, equipe e contato; links provisórios de conteúdos e serviços substituídos por rótulos honestos e destinos disponíveis. Artigos e páginas detalhadas ainda pendentes.
-- Contatos centralizados em src/data/contact.ts com os dados apresentados no site original; confirmar com a responsável.
-- Rota de privacidade preliminar e fallback visual de página não encontrada (não representa HTTP 404 no rewrite SPA).
-- Metadados de página no componente PageMetadata, idioma pt-BR e favicon existente.
-- Noindex em toda a homologação, remover em index.html e PageMetadata.tsx apenas quando o conteúdo for aprovado e o domínio final definido. Não utilizar robots como segurança.
-- Foco visível, ajuste do cabeçalho fixo, menu fechado inerte, Escape e movimento reduzido via CSS. Testes manuais de acessibilidade ainda pendentes.
-- Cabeçalhos básicos adicionados ao vercel.json, não validados em implantação real.
-- Removidos imports duplicados de fontes e adicionadas exclusões de segredos no .gitignore.
+## Estrutura
 
-## Validações da revisão 1 (histórico)
-- npm ci --ignore-scripts: sucesso.
-- npm run lint: sucesso.
-- npm run build: sucesso (TypeScript e Vite).
-- npm run test:routes: renderização em memória das dez rotas, H1 e links provisórios.
-- Teste de navegador local não concluído: binário Chromium ausente neste ambiente.
-- Testes de responsividade, contraste, menu interativo, Lighthouse, audit de dependências e validação dos headers em produção ficam pendentes. Não há declaração de conformidade.
+- `src/App.tsx`: rotas e estrutura principal.
+- `src/components/home/`: seções da página inicial, incluindo Instagram e Google.
+- `src/components/layout/`: cabeçalho, rodapé, metadados e motion por interseção.
+- `src/components/ui/`: links e cards reutilizáveis.
+- `src/pages/`: páginas institucionais, dúvidas, contatos e detalhes dos benefícios.
+- `src/data/contact.ts`: informações profissionais e contatos centralizados.
+- `src/data/services.ts`: benefícios e descrições.
+- `src/data/routes.ts`: rotas públicas para indexação.
+- `src/index.css`: sistema visual, responsividade e animações.
+- `public/marca/`: cinco artes WebP originais fornecidas pelo escritório.
+- `vite.config.ts`: configuração de build e indexação opt-in.
+- `vercel.json`: rewrite SPA e cabeçalhos básicos de segurança.
+- `scripts/check-routes.mjs`: teste automatizado de renderização das rotas.
 
-## Antes de publicar
-Confirmar nome e OAB/registro, biografia, fotografias autorizadas, contatos, endereços, domínio oficial e tratamento real de dados. A página de privacidade é uma minuta incompleta; revisar juridicamente. Publicar conteúdos revisados. Verificar política de cookies, SEO técnico, sitemap, canonical, status HTTP, acessibilidade, segurança e performance. Revisar os cabeçalhos na Vercel. Não inserir segredos no frontend.
+## Publicação na Vercel
 
-## Git
-O ZIP não inclui .git. Preserve o repositório existente e copie os arquivos revisados para uma branch de homologação; confira o diff antes de commit/push. Não sobrescreva a branch main automaticamente.
+O ZIP contém o projeto completo, sem `node_modules`, `dist`, segredos ou histórico Git. Extraia em uma pasta separada, copie os arquivos para o repositório existente em uma branch própria, confira o diff e faça commit. A implantação pelo GitHub/Vercel depende de acesso ao repositório, que não foi concedido nesta sessão.
 
-## Revisão 2 — site simples e acessível
-- Página inicial enxuta, linguagem cotidiana, tipografia maior, oito cards de benefícios com páginas próprias, dúvidas expansíveis, contatos e unidades.
-- Artes originais fornecidas pelo escritório, cinco arquivos WebP distintos (duplicados removidos). Aplicação em cabeçalho, páginas institucionais e cartão digital baixável. QR do cartão decodifica para o número oficial de WhatsApp.
-- E-mail e Instagram extraídos do cartão. Confirmar titularidade e atualidade com a responsável antes de publicar.
-- Perfil Google de Serra Talhada vinculado pelo Place ID ChIJZX01w4MXpwcR6JYsUhNvr4g. A seção "Avaliações no Google" abre o perfil original, sem armazenar ou republicar comentários e sem apresentar nota/quantidade estática. Arcoverde: link de pesquisa do endereço informado pelo escritório; perfil de avaliações não confirmado. Não há API ou widget de avaliações incorporado. Antes de implementar exibição de avaliações no próprio site, validar ética profissional, permissões, termos e requisitos de integração do Google.
-- Metadados específicos por página após carregamento SPA; noindex está em index.html. Canonical, sitemap, renderização estática e domínio definitivo continuam pendentes.
-- Conteúdos resumidos de orientação geral; revisar juridicamente antes de publicar. Referência pública: https://www.gov.br/inss/pt-br
-- Normas de publicidade profissional: https://www.oab.org.br/leisnormas/legislacao/provimentos/205-2021
-- Referência técnica de links: https://developers.google.com/maps/documentation/urls/get-started
-- Regras para eventual integração futura: https://developers.google.com/maps/documentation/places/web-service/policies
+Use o preset Vite, comando de build `npm run build` e diretório de saída `dist` (a Vercel instala dependências). Para produção indexável, configure as variáveis exclusivamente no ambiente Production da Vercel:
 
-### Resultados da revisão 2
-- Lint e build aprovados.
-- Renderização de 19 rotas em memória (incluindo 8 páginas de benefícios e 2 casos de rota inexistente).
-- Navegação com Chromium local de teste: 19 rotas x 5 larguras (320, 375, 768, 1024, 1440 px), sem rolagem horizontal detectada, sem erro de JavaScript, H1 e description únicos, sem links "#" e sem imagens completas com falha. Interações de menu mobile, Escape, card de benefício e FAQ verificadas; destino do link de avaliações conferido, sem validar a abertura externa no navegador de teste.
-- Inspeção visual de desktop e mobile realizada. Auditorias completas WCAG/Lighthouse, dependências, política de privacidade e segurança em implantação real ainda não executadas.
-- A versão não foi publicada. Continuam pendentes OAB/registro e foto verdadeira autorizada da Dra. Isabella/equipe; não foram inventados. Não remover o noindex antes de aprovação.
+- `VITE_INDEXABLE=true`
+- `VITE_SITE_URL=https://isabella-valoes-site.vercel.app` (substituir pelo domínio definitivo se houver).
+
+Em desenvolvimento e nas prévias, deixe `VITE_INDEXABLE=false` ou ausente. O HTML terá noindex e nofollow; isso não significa controle de acesso. A build indexável gera robots.txt, sitemap.xml com 17 rotas, canonical inicial e imagem Open Graph. A SPA atualiza canonical e metadados após carregamento; não há pré-renderização por rota e a página de erro visual não garante HTTP 404 no servidor.
+
+Exemplo de build local indexável, caso necessário:
+
+```powershell
+$env:VITE_INDEXABLE = "true"
+$env:VITE_SITE_URL = "https://isabella-valoes-site.vercel.app"
+npm run build
+```
+
+Nenhuma mudança foi enviada ao GitHub nem publicada nesta sessão.
+
+## Identidade e integrações reais
+
+- Artes fornecidas pelo escritório e identidade em tons originais. Não foram criadas fotografias falsas nem copiados retratos de clientes.
+- Instagram oficial consultado diretamente no perfil público em 16/12/2026. Links para o perfil e destaques Benefícios, Dúvidas e Equipe. O acesso aos destaques pode depender de login. Não há integração de feed nem cópia de fotografias; o acesso ocorre no Instagram.
+- Número de OAB/PE 61.641, constante do material institucional fornecido e encontrado em publicações judiciais públicas. Nome profissional no rodapé e na página equipe.
+- Google: perfil de Serra Talhada por Place ID ChIJZX01w4MXpwcR6JYsUhNvr4g, com acesso às avaliações diretamente no Google. Não são exibidos depoimentos nem notas estáticas, não existe API de Places nem widget. O mapa de Arcoverde usa pesquisa do endereço informado; perfil de avaliações daquela unidade não verificado.
+- Contato por WhatsApp, e-mail, Instagram e mapas. QR do cartão oficial decodifica para o mesmo WhatsApp.
+- O site não possui formulários de coleta, cadastro, analytics ou scripts de redes sociais incorporados. O aviso de privacidade descreve este site, não todo o tratamento do escritório. Seu conteúdo não equivale a auditoria jurídica de conformidade.
+- Conteúdos sobre benefícios são informativos, sem promessas de concessão.
+
+Referências para manutenção:
+- https://www.instagram.com/isabellavaloes.adv/
+- https://www.gov.br/inss/pt-br
+- https://www.oab.org.br/leisnormas/legislacao/provimentos/205-2021
+- https://www.oab.org.br/leisnormas/legislacao/resolucoes/02-2015
+- https://developers.google.com/maps/documentation/urls/get-started
+- https://developers.google.com/maps/documentation/places/web-service/policies
+
+## Evolução da versão
+
+1. Revisão inicial: correção de rotas, links provisórios, centralização de contatos e base de segurança.
+2. Site simples: nova estrutura de benefícios, linguagem popular, imagens oficiais, dúvidas e unidades.
+3. Redesign: cabeçalho escuro, hero com escudo oficial, dourado metálico, cards com hierarquia visual, seções editoriais, animações leves, links do Instagram, OAB identificada, aviso de privacidade atualizado, fontes latinas locais e indexação controlada.
+
+## Validação
+
+- Lint, TypeScript e builds de homologação e produção indexável: aprovados.
+- Renderização em memória de 19 rotas (incluindo duas inexistentes): aprovada.
+- Robots, canonical inicial e sitemap de 17 rotas: conferidos no build indexável. HTML noindex verificado no padrão de homologação.
+- Chromium local: 19 rotas × 5 larguras (320, 375, 768, 1024 e 1440 px), sem rolagem horizontal, falha de imagem detectada, erro JavaScript ou link provisório. H1 e meta description únicos. Menu mobile, Escape, navegação de benefício, FAQ e URL do Google verificados.
+- Axe-core: nenhum apontamento automático das regras WCAG 2/2.1/2.2 A/AA disponíveis selecionadas em 5 páginas × 2 larguras (375 e 1440 px), após correção do nome acessível dos links da marca. Isso não equivale a uma auditoria completa.
+- Inspeção visual em desktop e mobile. Movimento reduzido respeitado por CSS e pelo observador; textos visíveis independentemente de animações.
+- Build final de homologação: cerca de 768 KB descompactados, incluindo fontes locais e imagens.
+- Não auditados: análise integral de segurança e dependências, verificação completa WCAG por usuários, Core Web Vitals em produção, entrega externa das páginas e cabeçalhos finais na Vercel, disponibilidade futura de links de terceiros, conformidade legal integral.

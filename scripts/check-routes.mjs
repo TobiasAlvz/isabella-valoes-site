@@ -13,6 +13,11 @@ try {
     const html = renderToString(React.createElement(HelmetProvider, null, React.createElement(MemoryRouter, {initialEntries: [path]}, React.createElement(App))));
     assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1, path + ': H1');
     assert.ok(!html.includes('href="#"'), path + ': placeholder link');
+    assert.ok(html.includes('OAB/PE 61.641'), path + ': identificação profissional');
+    if (path === '/') {
+      assert.ok(html.includes('https://www.instagram.com/isabellavaloes.adv/') && html.includes('18072152815945815'), 'Instagram');
+      assert.ok(html.includes('ChIJZX01w4MXpwcR6JYsUhNvr4g'), 'Perfil Google');
+    }
     if (path === '/contato') assert.ok(html.includes('https://wa.me/5587991388383') && html.includes('Rua do Caroá') && html.includes('Rua Padre José de Anchieta'));
     if (path === '/rota-inexistente') assert.ok(html.includes('Página não encontrada'));
     console.log(path, 'OK');

@@ -5,6 +5,7 @@ import Hero from "./components/home/Hero";
 import About from "./components/home/About";
 import Services from "./components/home/Services";
 import Locations from "./components/home/Locations";
+import Social from "./components/home/Social";
 import Questions from "./components/home/Questions";
 import AboutPage from "./pages/About";
 import TeamPage from "./pages/Team";
@@ -16,15 +17,17 @@ import FAQPage from "./pages/FAQ";
 import ContactPage from "./pages/Contact";
 import Privacy from "./pages/Privacy";
 import NotFound from "./pages/NotFound";
+import ScrollReveal from "./components/layout/ScrollReveal";
 import PageMetadata from "./components/layout/PageMetadata";
 
 function Home() {
-  return <><Hero /><Services /><About /><Locations /><Questions /></>;
+  return <><Hero /><Services /><About /><Questions /><Locations /><Social /></>;
 }
 
 export default function App() {
   return <>
     <PageMetadata />
+    <ScrollReveal />
     <Header />
     <main id="conteudo-principal" tabIndex={-1}>
       <Routes>

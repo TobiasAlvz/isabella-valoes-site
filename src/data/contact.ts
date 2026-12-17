@@ -3,6 +3,8 @@ const serraQuery = encodeURIComponent("Isabella Valões Advocacia, Rua do Caroá
 const serraPlaceId = "ChIJZX01w4MXpwcR6JYsUhNvr4g";
 
 export const contact = {
+  attorney: "Isabella Victória Silva Valões",
+  registration: "OAB/PE 61.641",
   whatsappUrl: "https://wa.me/5587991388383",
   whatsappLabel: "(87) 9 9138-8383",
   email: "isabellavaloesadv@gmail.com",

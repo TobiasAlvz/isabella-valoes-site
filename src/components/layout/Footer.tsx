@@ -6,11 +6,11 @@ export default function Footer() {
     <div className="iv-container">
       <div className="iv-footer-grid">
         <div>
-          <a href="/" className="iv-brand" aria-label="Isabella Valões Advocacia — início">
+          <a href="/" className="iv-brand">
             <img src="/marca/simbolo.webp" width="52" height="52" alt="" />
             <span><strong>Isabella Valões</strong><small>Advocacia</small></span>
           </a>
-          <p>Direito Previdenciário.<br />Atendimento presencial e online.</p>
+          <p>Direito Previdenciário.<br />Atendimento presencial e online.</p><p className="iv-registration">{contact.attorney}<br />{contact.registration}</p>
         </div>
         <div><h2>Conheça</h2>
           <nav aria-label="Navegação no rodapé">

@@ -1,3 +1,4 @@
+import { contact } from "../data/contact";
 import ContactLink from "../components/ui/ContactLink";
 
 export default function TeamPage() {
@@ -6,7 +7,7 @@ export default function TeamPage() {
       <div>
         <h1 className="iv-page-title">Nossa equipe</h1>
         <h2 className="iv-section-title">Isabella Valões</h2>
-        <p className="iv-lead">Advogada • Direito Previdenciário</p>
+        <p className="iv-lead">{contact.attorney}<br />{contact.registration} · Direito Previdenciário</p>
         <ContactLink label="Falar com o escritório" />
       </div>
       <img src="/marca/vertical.webp" alt="Isabella Valões Advocacia" width="2048" height="2048" className="iv-about-image" />

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { publicRoutes } from "../../data/routes";
 import { services } from "../../data/services";
 
 const titles: Record<string, string> = {
@@ -31,7 +32,14 @@ export default function PageMetadata() {
     update('meta[name="description"]', description);
     update('meta[property="og:title"]', title);
     update('meta[property="og:description"]', description);
-  }, [title, description]);
+    const indexable = import.meta.env.VITE_INDEXABLE === "true";
+    const validRoute = publicRoutes.some(path => path === pathname);
+    update('meta[name="robots"]', indexable && validRoute ? "index, follow" : "noindex, nofollow");
+    if (indexable) {
+      const origin = new URL(import.meta.env.VITE_SITE_URL || "https://isabella-valoes-site.vercel.app").origin;
+      document.querySelector('link[rel="canonical"]')?.setAttribute("href", `${origin}${pathname}`);
+    }
+  }, [title, description, pathname]);
 
   return null;
 }
