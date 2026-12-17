@@ -8,11 +8,19 @@ const navigation = [
   { label: "Benefícios", href: "/atuacao" },
   { label: "Escritório", href: "/escritorio" },
   { label: "Dúvidas", href: "/duvidas-frequentes" },
+  { label: "Avaliações", href: "/#avaliacoes" },
   { label: "Contato", href: "/contato" },
 ];
 
 export default function Header() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
+  const menu = navigation.map(item => item.href === "/#avaliacoes" && ["/", "/contato"].includes(pathname)
+    ? { ...item, href: "#avaliacoes" } : item);
+  useEffect(() => {
+    if (hash !== "#avaliacoes") return;
+    const id = requestAnimationFrame(() => document.getElementById("avaliacoes")?.scrollIntoView({behavior: "instant"}));
+    return () => cancelAnimationFrame(id);
+  }, [hash, pathname]);
   const [isOpen, setIsOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
 
@@ -37,7 +45,7 @@ export default function Header() {
           <span><strong>Isabella Valões</strong><small>Advocacia</small></span>
         </a>
         <nav className="iv-desktop-nav" aria-label="Navegação principal">
-          {navigation.map(item => <a href={item.href} key={item.href} aria-current={pathname === item.href ? "page" : undefined}>{item.label}</a>)}
+          {menu.map(item => <a href={item.href} key={item.href} aria-current={hash === "#avaliacoes" ? (item.href === hash ? "location" : undefined) : pathname === item.href ? "page" : undefined}>{item.label}</a>)}
         </nav>
         <ContactLink label="WhatsApp" className="iv-header-contact" />
         <button className="iv-menu-button" ref={menuButton} type="button" aria-label={isOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={isOpen} aria-controls="mobile-navigation" onClick={() => setIsOpen(open => !open)}>
@@ -45,7 +53,7 @@ export default function Header() {
         </button>
       </div>
       <nav id="mobile-navigation" className="iv-mobile-nav" aria-label="Menu mobile" hidden={!isOpen}>
-        {navigation.map(item => <a href={item.href} key={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={() => setIsOpen(false)}>{item.label}</a>)}
+        {menu.map(item => <a href={item.href} key={item.href} aria-current={hash === "#avaliacoes" ? (item.href === hash ? "location" : undefined) : pathname === item.href ? "page" : undefined} onClick={() => setIsOpen(false)}>{item.label}</a>)}
         <ContactLink />
       </nav>
     </header>

@@ -1,5 +1,5 @@
 // Bundle the actual site into a single local, non-indexed HTML presentation.
-// The hosted Google Maps iframe and external contact links still need Internet.
+// External links and the optional Google Maps iframe require Internet.
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve, extname } from "node:path";
 

@@ -22,9 +22,9 @@ export default function ContactPage() {
           <a href="/marca/cartao.webp" download="cartao-isabella-valoes.webp" className="iv-text-link"><Download size={18} aria-hidden="true" /> Baixar cartão do escritório</a>
         </article>
       </div>
+      <GoogleReviews />
       <h2 className="iv-section-title iv-contact-heading">Nossas unidades presenciais</h2>
       <LocationsGrid />
-      <GoogleReviews />
     </div>
   </section>;
 }

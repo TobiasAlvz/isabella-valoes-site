@@ -1,6 +1,14 @@
-# Isabella Valões Advocacia — versão 4 — WhatsApp e avaliações
+# Isabella Valões Advocacia — versão 7
 
-Site institucional em português, com foco em Direito Previdenciário e atendimento simples. Base: projeto React + TypeScript + Vite + Tailwind fornecido pelo escritório. Esta versão preserva as rotas e funcionalidades existentes e aplica uma identidade visual própria em azul-marinho, dourado e creme.
+Site institucional de Direito Previdenciário. Atendimento online em todo o Brasil e presencial em Serra Talhada e Arcoverde (PE).
+
+## O que mudou
+
+Na página inicial e em Contato, o menu Avaliações leva diretamente aos cartões. O mapa de Serra Talhada fica recolhido junto aos endereços e abre por escolha do visitante.
+
+A versão sem chave usa três trechos editoriais públicos, com nomes abreviados, estrelas, nota geral, total, data da consulta e links individuais do Google Maps. A consulta de 16/12/2026 registrou nota 5,0 em 291 avaliações no perfil de Serra Talhada. A data se refere à consulta, não à publicação de cada comentário. A manutenção desses dados é manual em `src/data/reviewExcerpts.ts`. Em caso de alteração, exclusão na origem ou solicitação de retirada, atualize o arquivo e publique o projeto novamente. Não armazene respostas da API no arquivo editorial.
+
+A visualização sem chave funciona mesmo sem o servidor de avaliações. A integração automática é opcional. Quando a API entrega avaliações com texto, elas substituem o conjunto editorial na página, mantendo a ordem do Google. A integração pode mostrar nomes completos, fotos e relatos sobre processos. A responsável pelo escritório deve avaliar o uso público dos trechos e o risco ético da exibição de depoimentos na publicidade da advocacia. Consulte o Provimento 205/2021 do Conselho Federal da OAB.
 
 ## Executar no Windows (PowerShell)
 
@@ -41,7 +49,7 @@ npm run preview
 
 ## Publicação na Vercel
 
-O ZIP contém o projeto completo, sem `node_modules`, `dist`, segredos ou histórico Git. Extraia em uma pasta separada, copie os arquivos para o repositório existente em uma branch própria, confira o diff e faça commit. A implantação pelo GitHub/Vercel depende de acesso ao repositório, que não foi concedido nesta sessão.
+O ZIP contém o projeto completo, sem `node_modules`, `dist`, segredos ou histórico Git. Extraia em uma pasta separada, copie os arquivos para o repositório existente em uma branch própria, confira o diff e faça commit. A pasta que contém package.json, src e api deve ser a raiz do projeto Vercel. Evite criar uma segunda pasta do projeto dentro da atual.
 
 Use o preset Vite, comando de build `npm run build` e diretório de saída `dist` (a Vercel instala dependências). Para produção indexável, configure as variáveis exclusivamente no ambiente Production da Vercel:
 
@@ -58,78 +66,29 @@ $env:VITE_SITE_URL = "https://isabella-valoes-site.vercel.app"
 npm run build
 ```
 
-Nenhuma mudança foi enviada ao GitHub nem publicada nesta sessão.
+Depois do deploy, abra /#avaliacoes e /contato. Confira os três cartões com links individuais e o botão de mapa ao lado dos endereços. A versão publicada anteriormente não contém essa apresentação.
 
-## Ativar os comentários do Google dentro do site
+## Atualização automática opcional
 
-**O WhatsApp e o mapa incorporado não exigem chave nova.** O Google Places API (New) exige uma chave de API válida e uma conta de faturamento. A chave não deve ser enviada por mensagem, inserida no frontend nem gravada no GitHub.
+Use um projeto Google Cloud com a Places API (New) e faturamento habilitados. Antes de ativar a integração, configure limites de uso, restrições da chave e acompanhamento de custos. As consultas podem gerar cobrança. Defina no servidor Vercel `GOOGLE_REVIEWS_ENABLED=true` e `GOOGLE_PLACES_API_KEY` com o valor restrito ao servidor. Nunca use o prefixo VITE_ na chave nem grave credenciais no repositório. Faça novo deploy após mudar as variáveis.
 
-1. No Google Cloud Console, use um projeto autorizado pelo escritório, vincule o faturamento, habilite **Places API (New)**, crie uma chave restrita à Places API (New) e configure limites de uso e alertas de orçamento. A leitura de comentários está no SKU Place Details Enterprise + Atmosphere; pode gerar custos. Um alerta de orçamento não interrompe automaticamente cobranças: configure quotas e, se disponível, regras de rate limiting da Vercel para `/api/reviews`.
-2. Nas variáveis de ambiente do projeto Vercel, adicione **GOOGLE_PLACES_API_KEY** com a chave secreta e **GOOGLE_REVIEWS_ENABLED=true**. Não utilize prefixo `VITE_` para a chave. Confirme que a responsável pelo escritório aprovou a publicação de avaliações de clientes, considerando as regras de publicidade da OAB.
-3. Faça novo deploy. Ao entrar na seção, o servidor consulta os dados do perfil oficial e apresenta os comentários disponíveis. Sem chave, com a opção desabilitada ou em caso de erro, o mapa oficial e o link direto continuam disponíveis. O mapa não exibe necessariamente os textos completos das avaliações.
-4. Para teste local, copie `.env.example` para `.env.local` e preencha as variáveis de servidor. Vite dev e preview incluem middleware de teste. Nunca comite `.env.local`.
+A rota /api/reviews funciona no servidor de desenvolvimento, no preview do Vite e na função da Vercel. A interface consulta essa rota quando a seção se aproxima da área visível. Erros de rede, ausência de credenciais e respostas sem avaliações com texto preservam os trechos datados. A integração remota foi testada com dados simulados, sem consumo de uma chave faturável.
 
-A chave não foi fornecida, e não houve consulta real da API faturável ou deploy neste ambiente. Os testes do endpoint foram executados com respostas sintéticas e fallback real do servidor sem chave. Foram incluídas restrições de requisição, timeout e resposta no-store, mas estas não substituem limites de faturamento/rate limiting nem auditoria de segurança. A exibição em produção precisa ser validada com a configuração autorizada.
+## Gerar apresentação local no PowerShell
 
-Referências:
+```powershell
+$env:VITE_INDEXABLE = "false"
+$env:VITE_PORTABLE_PREVIEW = "true"
+npm run build -- --outDir dist-presentation
+node scripts/pack-presentation.mjs dist-presentation Isabella-Valoes-Advocacia.html
+Remove-Item Env:VITE_PORTABLE_PREVIEW
+```
+
+O HTML inclui as páginas, fontes e imagens. Usa os trechos datados. Apenas o mapa e links externos dependem de internet. Não configure VITE_PORTABLE_PREVIEW na Vercel.
+
+## Referências
+
+- https://developers.google.com/maps/documentation/places/web-service/policies
 - https://developers.google.com/maps/documentation/places/web-service/place-details
-- https://developers.google.com/maps/documentation/places/web-service/policies
-- https://developers.google.com/maps/documentation/places/web-service/usage-and-billing
-- https://deoab.oab.org.br/pages/materia/1026057
-
-## Identidade e integrações reais
-
-- Artes fornecidas pelo escritório e identidade em tons originais. Não foram criadas fotografias falsas nem copiados retratos de clientes.
-- Instagram oficial consultado diretamente no perfil público em 16/12/2026. Links para o perfil e destaques Benefícios, Dúvidas e Equipe. O acesso aos destaques pode depender de login. Não há integração de feed nem cópia de fotografias; o acesso ocorre no Instagram.
-- Número de OAB/PE 61.641, constante do material institucional fornecido e encontrado em publicações judiciais públicas. Nome profissional no rodapé e na página equipe.
-- Google: perfil de Serra Talhada por Place ID ChIJZX01w4MXpwcR6JYsUhNvr4g. Conferido diretamente no Google Maps em 16/12/2026 (5,0 e 291 avaliações naquele momento). O site não fixa esses números no conteúdo. Na página inicial e em Contato, exibe a incorporação oficial do mapa, carregada sob demanda quando a seção entra na área próxima do viewport, e permite ocultá-la. Com a integração Places API (New) habilitada, exibe nota, quantidade e até 5 avaliações retornadas pelo Google, em ordem de relevância, com autores e links de origem. Não mantém cópias estáticas dos comentários. O mapa de Arcoverde usa pesquisa do endereço informado; perfil de avaliações daquela unidade não verificado.
-- WhatsApp flutuante verde em todas as rotas, com destino ao número oficial (87) 9 9138-8383.
-- Contato por WhatsApp, e-mail, Instagram e mapas. QR do cartão oficial decodifica para o mesmo WhatsApp.
-- O site não possui formulários de coleta, cadastro ou analytics próprios. A incorporação oficial do Google Maps e avatares públicos podem carregar recursos de terceiros; o aviso de privacidade foi atualizado. O aviso de privacidade descreve este site, não todo o tratamento do escritório. Seu conteúdo não equivale a auditoria jurídica de conformidade.
-- Conteúdos sobre benefícios são informativos, sem promessas de concessão.
-
-Referências para manutenção:
-- https://www.instagram.com/isabellavaloes.adv/
-- https://www.gov.br/inss/pt-br
 - https://www.oab.org.br/leisnormas/legislacao/provimentos/205-2021
-- https://www.oab.org.br/leisnormas/legislacao/resolucoes/02-2015
-- https://developers.google.com/maps/documentation/urls/get-started
-- https://developers.google.com/maps/documentation/places/web-service/policies
-
-## Evolução da versão
-
-1. Revisão inicial: correção de rotas, links provisórios, centralização de contatos e base de segurança.
-2. Site simples: nova estrutura de benefícios, linguagem popular, imagens oficiais, dúvidas e unidades.
-3. Redesign: cabeçalho escuro, hero com escudo oficial, dourado metálico, cards com hierarquia visual, seções editoriais, animações leves, links do Instagram, OAB identificada, aviso de privacidade atualizado, fontes latinas locais e indexação controlada.
-4. WhatsApp flutuante, mapa oficial incorporado e integração opcional para avaliações do Google, com controle de credenciais e fallback.
-
-## Validação
-
-- Lint, TypeScript e builds de homologação e produção indexável: aprovados.
-- Renderização em memória de 19 rotas (incluindo duas inexistentes): aprovada.
-- Robots, canonical inicial e sitemap de 17 rotas: conferidos no build indexável. HTML noindex verificado no padrão de homologação.
-- Chromium local: 19 rotas × 5 larguras (320, 375, 768, 1024 e 1440 px), sem rolagem horizontal, falha de imagem detectada, erro JavaScript ou link provisório. H1 e meta description únicos. Menu mobile, Escape, navegação de benefício, FAQ e URL do Google verificados.
-- Axe-core: nenhum apontamento automático das regras WCAG 2/2.1/2.2 A/AA disponíveis selecionadas em 5 páginas × 2 larguras (375 e 1440 px), após correção do nome acessível dos links da marca. Isso não equivale a uma auditoria completa.
-- Inspeção visual em desktop e mobile. Movimento reduzido respeitado por CSS e pelo observador; textos visíveis independentemente de animações.
-- Build final de homologação: cerca de 780 KB descompactados, incluindo fontes locais e imagens.
-- Testes de avaliações: 5 casos de servidor aprovados; status desabilitado sem chave, preservação de avaliações e ordenação, chave não incluída na URL/resposta, erro de terceiro e bloqueio de solicitações simples externas. Interface com respostas sintéticas em 4 larguras aprovada, incluindo presença de avaliação desfavorável, texto escapado e controle do mapa. Nenhum depoimento de teste aparece na publicação.
-- Não auditados: análise integral de segurança e dependências, verificação completa WCAG por usuários, Core Web Vitals em produção, entrega externa das páginas e cabeçalhos finais na Vercel, disponibilidade futura de links de terceiros, conformidade legal integral.
-
-- Auditoria das dependências: tentativa de `npm audit --omit=dev` excedeu o limite de tempo sem resultado; a análise de vulnerabilidades de dependências continua pendente.
-
-## Versão 5 — apresentação final
-
-- Guias individuais dos oito temas, com situações comuns, documentos úteis, respostas objetivas e links oficiais para leitura. Informações gerais, sem promessas de resultado.
-- Página inicial e páginas institucionais reescritas; etapas do atendimento com conteúdo concreto; sete dúvidas frequentes; página de conteúdos reorganizada. Mantida a identidade oficial e a navegação.
-- Removidos avisos internos da área pública. O mapa e o acesso direto ao perfil do Google permanecem disponíveis; os textos das avaliações dependem da integração oficial habilitada descrita acima.
-- **Apresentação independente:** execute `VITE_INDEXABLE=false VITE_PORTABLE_PREVIEW=true npm run build -- --outDir /tmp/iv-presentation-build` e `node scripts/pack-presentation.mjs /tmp/iv-presentation-build isabella-valoes-apresentacao.html`. Abra o HTML salvo diretamente no Chrome ou Edge. Todas as rotas, fontes e artes estão incluídas no arquivo. O mapa do Google e os links externos dependem de Internet. A prévia usa o mapa oficial e não consulta a API faturável.
-- Validação desta versão: lint e build aprovados, 19 rotas em 5 larguras, 5 testes do servidor de avaliações, interface de avaliações testada com fixtures em 4 larguras, 10 varreduras automatizadas de acessibilidade sem violações detectadas. A apresentação local foi testada no Chromium, inclusive navegação por benefícios, contato, menu mobile, WhatsApp e presença do iframe oficial; carregamento efetivo do mapa depende da conexão e das permissões do navegador.
-- Código pronto para implantação; a versão Vercel existente ainda não foi alterada por falta de acesso de escrita ao repositório e à hospedagem.
-
-## Versão 6 — atendimento nacional
-
-- O destaque “Atendimento online em todo o Brasil” está na primeira tela, antes dos botões de contato, em desktop e mobile.
-- Cobertura nacional reforçada em benefícios, guias, escritório, equipe, atendimento, contato, FAQ, rodapé e metadados da página; unidades físicas identificadas separadamente em Serra Talhada e Arcoverde (PE).
-- Mantidos identidade visual, rotas, fontes locais, imagens oficiais, WhatsApp flutuante, Instagram, Google Maps, API opcional de avaliações e configurações Vercel.
-- Validação: lint, TypeScript, build, 19 rotas (19 × 5 larguras no Chromium), menu mobile, WhatsApp, FAQ, Google e 5 testes da API de avaliações. Testes de interface das avaliações em 4 larguras e 10 verificações automáticas de acessibilidade sem violações detectadas. Inspeção visual da primeira tela em desktop e celular.
-- A publicação permanece sob responsabilidade da implantação Vercel; a chave de servidor da Places API continua necessária para apresentar os textos dos comentários do Google.
+- https://www.gov.br/inss/pt-br
