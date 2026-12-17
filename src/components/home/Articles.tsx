@@ -56,13 +56,13 @@ export default function Articles() {
               key={article.title}
               className={`group flex min-h-[350px] flex-col p-7 transition-all duration-300 lg:p-8 ${
                 index === 0
-                  ? "bg-[#e87822] text-white"
+                  ? "bg-[#e87822] text-[#202739]"
                   : "border border-white/10 bg-[#293044] text-white hover:border-[#e87822]/50"
               }`}
             >
               <span
                 className={`text-[9px] font-semibold uppercase tracking-[0.2em] ${
-                  index === 0 ? "text-white/70" : "text-[#f3a05d]"
+                  index === 0 ? "text-[#202739]" : "text-[#f3a05d]"
                 }`}
               >
                 {article.category}
@@ -74,17 +74,17 @@ export default function Articles() {
 
               <p
                 className={`mt-4 text-[13px] leading-6 ${
-                  index === 0 ? "text-white/75" : "text-white/50"
+                  index === 0 ? "text-[#202739]" : "text-white/50"
                 }`}
               >
                 {article.description}
               </p>
 
               <a
-                href="#contato"
+                href="/conteudos"
                 className="mt-auto inline-flex items-center gap-2 pt-8 text-[10px] font-semibold uppercase tracking-[0.14em]"
               >
-                Ler conteúdo
+                Ver temas
 
                 <ArrowUpRight
                   size={14}

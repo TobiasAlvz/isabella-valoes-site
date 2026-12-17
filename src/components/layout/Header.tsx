@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { contact } from "../../data/contact";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import logo from "../../assets/images/logo.jpg";
 
@@ -9,7 +10,7 @@ const navigation = [
   { label: "Conteúdos", href: "/conteudos" },
 ];
 
-const whatsapp = "https://wa.me/5587991388383";
+const whatsapp = contact.whatsappUrl;
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -17,6 +18,13 @@ export default function Header() {
   const closeMenu = () => {
     setIsOpen(false);
   };
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setIsOpen(false); };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [isOpen]);
 
   return (
     <header className="fixed left-0 right-0 top-0 z-50">
@@ -33,7 +41,7 @@ export default function Header() {
             rel="noopener noreferrer"
             className="text-white/50 transition-colors hover:text-[#e87822]"
           >
-            WhatsApp · (87) 9 9138-8383
+            WhatsApp · {contact.whatsappLabel}
           </a>
         </div>
       </div>
@@ -103,6 +111,7 @@ export default function Header() {
             className="flex h-11 w-11 items-center justify-center border border-[#202739]/15 text-[#202739] transition-colors hover:border-[#e87822] hover:text-[#e87822] lg:hidden"
             aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
             aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
           >
             {isOpen ? <X size={21} /> : <Menu size={21} />}
           </button>
@@ -111,8 +120,11 @@ export default function Header() {
 
       {/* Menu mobile */}
       <div
+        id="mobile-navigation"
+        inert={!isOpen}
+        aria-hidden={!isOpen}
         className={`overflow-hidden border-b border-[#202739]/10 bg-white transition-all duration-300 lg:hidden ${
-          isOpen ? "max-h-[500px]" : "max-h-0"
+          isOpen ? "max-h-[calc(100dvh-78px)] overflow-y-auto" : "max-h-0"
         }`}
       >
         <nav
@@ -165,7 +177,7 @@ export default function Header() {
               onClick={closeMenu}
               className="mt-3 text-center text-[12px] font-medium text-[#62666b]"
             >
-              (87) 9 9138-8383
+              {contact.whatsappLabel}
             </a>
           </div>
         </nav>

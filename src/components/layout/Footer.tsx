@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { contact } from "../../data/contact";
 import logo from "../../assets/images/logo.jpg";
 
 const navigation = [
@@ -6,9 +7,12 @@ const navigation = [
   { label: "Atuação", href: "/atuacao" },
   { label: "Como funciona", href: "/como-funciona" },
   { label: "Conteúdos", href: "/conteudos" },
+  { label: "Equipe", href: "/equipe" },
+  { label: "Dúvidas frequentes", href: "/duvidas-frequentes" },
+  { label: "Contato", href: "/contato" },
 ];
 
-const whatsapp = "https://wa.me/5587991388383";
+const whatsapp = contact.whatsappUrl;
 
 export default function Footer() {
   return (
@@ -40,7 +44,7 @@ export default function Footer() {
               </div>
             </a>
 
-            <p className="mt-6 max-w-[420px] text-[13px] leading-6 text-white/45">
+            <p className="mt-6 max-w-[420px] text-[13px] leading-6 text-white/75">
               Direito Previdenciário e orientação jurídica especializada,
               com atendimento claro e próximo.
             </p>
@@ -52,7 +56,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               className="mt-6 inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.12em] text-white/70 transition-colors duration-200 hover:text-[#f3a05d]"
             >
-              WhatsApp · (87) 9 9138-8383
+              WhatsApp · {contact.whatsappLabel}
               <ArrowUpRight size={14} />
             </a>
           </div>
@@ -68,7 +72,7 @@ export default function Footer() {
                 <a
                   key={item.href}
                   href={item.href}
-                  className="text-[13px] text-white/45 transition-colors duration-200 hover:text-white"
+                  className="text-[13px] text-white/75 transition-colors duration-200 hover:text-white"
                 >
                   {item.label}
                 </a>
@@ -82,7 +86,7 @@ export default function Footer() {
               Contato
             </h3>
 
-            <div className="mt-5 space-y-4 text-[13px] text-white/45">
+            <div className="mt-5 space-y-4 text-[13px] text-white/75">
               <div>
                 <span className="block text-white/70">
                   WhatsApp
@@ -94,37 +98,16 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="transition-colors hover:text-[#f3a05d]"
                 >
-                  (87) 9 9138-8383
+                  {contact.whatsappLabel}
                 </a>
               </div>
 
-              <div>
-                <span className="block text-white/70">
-                  Serra Talhada
-                </span>
-
-                <span>
-                  Rua do Caroá, nº 84
-                  <br />
-                  Loteamento Rocha
-                  <br />
-                  Serra Talhada — PE
-                </span>
-              </div>
-
-              <div>
-                <span className="block text-white/70">
-                  Arcoverde
-                </span>
-
-                <span>
-                  Rua Padre José de Anchieta, nº 173
-                  <br />
-                  São Cristóvão
-                  <br />
-                  Arcoverde — PE
-                </span>
-              </div>
+              {contact.units.map((unit) => (
+                <address key={unit.city} className="not-italic">
+                  <span className="block text-white/90">{unit.city}</span>
+                  {unit.address}<br />{unit.district}<br />{unit.city} — {unit.state}
+                </address>
+              ))}
             </div>
 
             <a
@@ -145,7 +128,7 @@ export default function Footer() {
         </div>
 
         {/* Rodapé inferior */}
-        <div className="mt-14 flex flex-col justify-between gap-4 border-t border-white/10 pt-6 text-[10px] text-white/30 md:flex-row">
+        <div className="mt-14 flex flex-col justify-between gap-4 border-t border-white/10 pt-6 text-[10px] text-white/70 md:flex-row">
           <span>
             © 2026 Isabella Valões Advocacia. Todos os direitos reservados.
           </span>

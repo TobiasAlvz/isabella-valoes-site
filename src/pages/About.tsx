@@ -140,8 +140,7 @@ export default function AboutPage() {
             </h2>
 
             <p className="mt-7 max-w-[650px] text-[15px] leading-7 text-white/55">
-              A apresentação da equipe será construída com as informações
-              profissionais oficiais fornecidas pelo escritório.
+              Conheça a equipe e os canais de atendimento do escritório.
             </p>
 
             <a

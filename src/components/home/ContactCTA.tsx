@@ -14,11 +14,11 @@ export default function ContactCTA() {
 
           <div className="relative z-10 flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
             <div>
-              <span className="mb-5 block text-[10px] font-semibold uppercase tracking-[0.28em] text-white/70">
+              <span className="mb-5 block text-[10px] font-semibold uppercase tracking-[0.28em] text-[#202739]">
                 Fale com o escritório
               </span>
 
-              <h2 className="max-w-[760px] font-serif text-[clamp(2.8rem,5vw,5rem)] font-normal leading-[0.98] tracking-[-0.045em] text-white">
+              <h2 className="max-w-[760px] font-serif text-[clamp(2.8rem,5vw,5rem)] font-normal leading-[0.98] tracking-[-0.045em] text-[#202739]">
                 Tem uma dúvida previdenciária?{" "}
                 <span className="text-[#202739]">
                   Comece pelo primeiro contato.
@@ -27,7 +27,7 @@ export default function ContactCTA() {
             </div>
 
             <a
-              href="#"
+              href="/contato"
               className="group inline-flex shrink-0 items-center justify-center gap-3 bg-[#202739] px-6 py-4 text-[11px] font-semibold uppercase tracking-[0.08em] text-white transition-colors duration-300 hover:bg-[#0c1014]"
             >
               Entrar em contato

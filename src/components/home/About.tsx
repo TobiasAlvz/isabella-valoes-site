@@ -63,7 +63,7 @@ export default function About() {
           </div>
 
           <a
-            href="#contato"
+            href="/escritorio"
             className="group mt-9 inline-flex items-center gap-3 bg-[#e87822] px-6 py-4 text-[11px] font-semibold uppercase tracking-[0.08em] text-white transition-colors duration-300 hover:bg-[#f3a05d]"
           >
             Conheça o escritório

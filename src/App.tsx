@@ -18,6 +18,9 @@ import ProcessPage from "./pages/Process";
 import BlogPage from "./pages/Blog";
 import FAQPage from "./pages/FAQ";
 import ContactPage from "./pages/Contact";
+import Privacy from "./pages/Privacy";
+import NotFound from "./pages/NotFound";
+import PageMetadata from "./components/layout/PageMetadata";
 
 function Home() {
   return (
@@ -57,6 +60,8 @@ function PageLayout({
 
 function App() {
   return (
+    <>
+    <PageMetadata />
     <Routes>
       <Route path="/" element={<Home />} />
 
@@ -122,7 +127,10 @@ function App() {
           </PageLayout>
         }
       />
+      <Route path="/politica-de-privacidade" element={<PageLayout><Privacy /></PageLayout>} />
+      <Route path="*" element={<PageLayout><NotFound /></PageLayout>} />
     </Routes>
+    </>
   );
 }
 

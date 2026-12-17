@@ -54,14 +54,11 @@ export default function Authority() {
           </h2>
 
           <p className="mt-7 text-[16px] leading-8 text-[#62666b]">
-            O escritório será apresentado de maneira transparente, mostrando
-            sua equipe, formação, experiência e forma de atuação.
+            A equipe atua na orientação em Direito Previdenciário, considerando as particularidades de cada situação.
           </p>
 
           <p className="mt-5 text-[14px] leading-7 text-[#62666b]">
-            Esta área será preenchida com as informações oficiais fornecidas
-            pelo escritório. O objetivo é apresentar as pessoas por trás do
-            atendimento e fortalecer a confiança de quem chega ao site.
+            Conheça o escritório e seus canais de atendimento presencial e remoto.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
@@ -87,7 +84,7 @@ export default function Authority() {
           </div>
 
           <a
-            href="#contato"
+            href="/equipe"
             className="group mt-8 inline-flex items-center gap-3 bg-[#202739] px-6 py-4 text-[11px] font-semibold uppercase tracking-[0.08em] text-white transition-colors duration-300 hover:bg-[#e87822]"
           >
             Conheça nossa equipe

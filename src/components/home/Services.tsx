@@ -106,10 +106,10 @@ export default function Services() {
                 </p>
 
                 <a
-                  href="#contato"
+                  href="/atuacao"
                   className="group/link mt-6 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#202739]"
                 >
-                  Saiba mais
+                  Ver áreas de atuação
 
                   <ArrowUpRight
                     size={14}

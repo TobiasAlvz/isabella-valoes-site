@@ -1,0 +1,22 @@
+import {createServer} from 'vite';
+import React from 'react';
+import {renderToString} from 'react-dom/server';
+import {MemoryRouter} from 'react-router-dom';
+import {HelmetProvider} from 'react-helmet-async';
+import assert from 'node:assert/strict';
+
+const routes = ['/', '/escritorio', '/equipe', '/atuacao', '/como-funciona', '/conteudos', '/duvidas-frequentes', '/contato', '/politica-de-privacidade', '/rota-inexistente'];
+const server = await createServer({server: {middlewareMode: true}, appType: 'custom'});
+try {
+  const {default: App} = await server.ssrLoadModule('/src/App.tsx');
+  for (const path of routes) {
+    const html = renderToString(React.createElement(HelmetProvider, null, React.createElement(MemoryRouter, {initialEntries: [path]}, React.createElement(App))));
+    assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1, path + ': H1');
+    assert.ok(!html.includes('href="#"'), path + ': placeholder link');
+    if (path === '/contato') assert.ok(html.includes('https://wa.me/5587991388383') && html.includes('Rua do Caroá') && html.includes('Rua Padre José de Anchieta'));
+    if (path === '/rota-inexistente') assert.ok(html.includes('Página não encontrada'));
+    console.log(path, 'OK');
+  }
+} finally {
+  await server.close();
+}

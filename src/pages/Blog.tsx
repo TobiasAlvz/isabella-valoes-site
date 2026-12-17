@@ -52,15 +52,14 @@ export default function BlogPage() {
                 </h2>
 
                 <p className="mt-5 text-[14px] leading-7 text-[#62666b]">
-                  Conteúdo informativo sobre questões relacionadas ao Direito
-                  Previdenciário.
+                  Tema de orientação previdenciária. Consulte as informações gerais disponíveis nas dúvidas frequentes.
                 </p>
 
                 <a
-                  href="#"
+                  href="/duvidas-frequentes"
                   className="mt-8 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#202739]"
                 >
-                  Ler conteúdo
+                  Consultar dúvidas frequentes
 
                   <ArrowUpRight
                     size={14}

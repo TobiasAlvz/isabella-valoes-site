@@ -98,7 +98,7 @@ export default function ServicesPage() {
                     href="/contato"
                     className="group/link mt-7 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#202739]"
                   >
-                    Saiba mais
+                    Falar com o escritório
 
                     <ArrowUpRight
                       size={14}
