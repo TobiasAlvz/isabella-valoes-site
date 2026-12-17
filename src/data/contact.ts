@@ -1,8 +1,22 @@
+const mapsBase = "https://www.google.com/maps/search/?api=1";
+const serraQuery = encodeURIComponent("Isabella Valões Advocacia, Rua do Caroá, 84, Serra Talhada, PE, Brasil");
+const serraPlaceId = "ChIJZX01w4MXpwcR6JYsUhNvr4g";
+
 export const contact = {
   whatsappUrl: "https://wa.me/5587991388383",
   whatsappLabel: "(87) 9 9138-8383",
+  email: "isabellavaloesadv@gmail.com",
+  instagram: "@isabellavaloes.adv",
+  instagramUrl: "https://www.instagram.com/isabellavaloes.adv/",
+  googleProfile: `${mapsBase}&query=${serraQuery}&query_place_id=${serraPlaceId}`,
   units: [
-    { city: "Serra Talhada", address: "Rua do Caroá, nº 84", district: "Loteamento Rocha", state: "PE" },
-    { city: "Arcoverde", address: "Rua Padre José de Anchieta, nº 173", district: "São Cristóvão", state: "PE" },
+    {
+      city: "Serra Talhada", address: "Rua do Caroá, nº 84", district: "Loteamento Rocha", state: "PE",
+      mapUrl: `${mapsBase}&query=${serraQuery}&query_place_id=${serraPlaceId}`,
+    },
+    {
+      city: "Arcoverde", address: "Rua Padre José de Anchieta, nº 173", district: "São Cristóvão", state: "PE",
+      mapUrl: `${mapsBase}&query=${encodeURIComponent("Rua Padre José de Anchieta, 173, São Cristóvão, Arcoverde, PE, Brasil")}`,
+    },
   ],
 } as const;

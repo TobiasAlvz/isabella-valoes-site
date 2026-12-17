@@ -1,19 +1,15 @@
 import { Routes, Route } from "react-router-dom";
-
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
-
 import Hero from "./components/home/Hero";
 import About from "./components/home/About";
 import Services from "./components/home/Services";
-import Process from "./components/home/Process";
-import Authority from "./components/home/Authority";
-import Articles from "./components/home/Articles";
-import ContactCTA from "./components/home/ContactCTA";
-
+import Locations from "./components/home/Locations";
+import Questions from "./components/home/Questions";
 import AboutPage from "./pages/About";
 import TeamPage from "./pages/Team";
 import ServicesPage from "./pages/Services";
+import ServiceDetail from "./pages/ServiceDetail";
 import ProcessPage from "./pages/Process";
 import BlogPage from "./pages/Blog";
 import FAQPage from "./pages/FAQ";
@@ -23,115 +19,28 @@ import NotFound from "./pages/NotFound";
 import PageMetadata from "./components/layout/PageMetadata";
 
 function Home() {
-  return (
-    <>
-      <Header />
-
-      <main>
-        <Hero />
-        <About />
-        <Services />
-        <Process />
-        <Authority />
-        <Articles />
-        <ContactCTA />
-      </main>
-
-      <Footer />
-    </>
-  );
+  return <><Hero /><Services /><About /><Locations /><Questions /></>;
 }
 
-function PageLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="min-h-screen bg-white">
-      <Header />
-
-      <main>{children}</main>
-
-      <Footer />
-    </div>
-  );
-}
-
-function App() {
-  return (
-    <>
+export default function App() {
+  return <>
     <PageMetadata />
-    <Routes>
-      <Route path="/" element={<Home />} />
-
-      <Route
-        path="/escritorio"
-        element={
-          <PageLayout>
-            <AboutPage />
-          </PageLayout>
-        }
-      />
-
-      <Route
-        path="/equipe"
-        element={
-          <PageLayout>
-            <TeamPage />
-          </PageLayout>
-        }
-      />
-
-      <Route
-        path="/atuacao"
-        element={
-          <PageLayout>
-            <ServicesPage />
-          </PageLayout>
-        }
-      />
-
-      <Route
-        path="/como-funciona"
-        element={
-          <PageLayout>
-            <ProcessPage />
-          </PageLayout>
-        }
-      />
-
-      <Route
-        path="/conteudos"
-        element={
-          <PageLayout>
-            <BlogPage />
-          </PageLayout>
-        }
-      />
-
-      <Route
-        path="/duvidas-frequentes"
-        element={
-          <PageLayout>
-            <FAQPage />
-          </PageLayout>
-        }
-      />
-
-      <Route
-        path="/contato"
-        element={
-          <PageLayout>
-            <ContactPage />
-          </PageLayout>
-        }
-      />
-      <Route path="/politica-de-privacidade" element={<PageLayout><Privacy /></PageLayout>} />
-      <Route path="*" element={<PageLayout><NotFound /></PageLayout>} />
-    </Routes>
-    </>
-  );
+    <Header />
+    <main id="conteudo-principal" tabIndex={-1}>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/escritorio" element={<AboutPage />} />
+        <Route path="/equipe" element={<TeamPage />} />
+        <Route path="/atuacao" element={<ServicesPage />} />
+        <Route path="/atuacao/:slug" element={<ServiceDetail />} />
+        <Route path="/como-funciona" element={<ProcessPage />} />
+        <Route path="/conteudos" element={<BlogPage />} />
+        <Route path="/duvidas-frequentes" element={<FAQPage />} />
+        <Route path="/contato" element={<ContactPage />} />
+        <Route path="/politica-de-privacidade" element={<Privacy />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </main>
+    <Footer />
+  </>;
 }
-
-export default App;

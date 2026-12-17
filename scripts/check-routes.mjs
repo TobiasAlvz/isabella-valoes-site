@@ -5,7 +5,7 @@ import {MemoryRouter} from 'react-router-dom';
 import {HelmetProvider} from 'react-helmet-async';
 import assert from 'node:assert/strict';
 
-const routes = ['/', '/escritorio', '/equipe', '/atuacao', '/como-funciona', '/conteudos', '/duvidas-frequentes', '/contato', '/politica-de-privacidade', '/rota-inexistente'];
+const routes = ['/', '/escritorio', '/equipe', '/atuacao', '/como-funciona', '/conteudos', '/duvidas-frequentes', '/contato', '/politica-de-privacidade', '/rota-inexistente', ...['aposentadorias','bpc-loas','auxilio-doenca','pensao-por-morte','salario-maternidade','auxilio-acidente','beneficio-negado','planejamento-previdenciario','inexistente'].map(s => '/atuacao/' + s)];
 const server = await createServer({server: {middlewareMode: true}, appType: 'custom'});
 try {
   const {default: App} = await server.ssrLoadModule('/src/App.tsx');

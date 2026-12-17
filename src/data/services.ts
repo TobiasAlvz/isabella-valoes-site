@@ -1,0 +1,12 @@
+import { Landmark, Accessibility, HeartPulse, Users, BriefcaseMedical, Baby, FileSearch, CalendarCheck } from "lucide-react";
+
+export const services = [
+  { slug: "aposentadorias", title: "Aposentadoria", icon: Landmark, short: "Trabalhadores urbanos e rurais.", description: "Entenda as possibilidades de aposentadoria e quais informações sobre seu trabalho e contribuições precisam ser analisadas." },
+  { slug: "bpc-loas", title: "BPC / LOAS", icon: Accessibility, short: "Para idosos e pessoas com deficiência.", description: "Benefício assistencial para pessoas idosas ou com deficiência que atendam às regras de renda e demais requisitos. Não é necessário ter contribuído ao INSS." },
+  { slug: "auxilio-doenca", title: "Auxílio-doença", icon: HeartPulse, short: "Quando a saúde impede o trabalho.", description: "Orientação sobre o benefício por incapacidade temporária e os casos de incapacidade permanente, conforme as condições e requisitos de cada situação." },
+  { slug: "pensao-por-morte", title: "Pensão por morte", icon: Users, short: "Orientação para familiares e dependentes.", description: "O benefício pode ser devido aos dependentes de um segurado falecido, desde que atendidas as condições aplicáveis." },
+  { slug: "salario-maternidade", title: "Salário-maternidade", icon: Baby, short: "Orientação para quem se tornou mãe.", description: "Informações sobre o benefício relacionado à maternidade, inclusive para trabalhadoras rurais e urbanas. Cada situação deve ser analisada segundo as regras aplicáveis." },
+  { slug: "auxilio-acidente", title: "Auxílio-acidente", icon: BriefcaseMedical, short: "Sequelas de acidente que afetam o trabalho.", description: "Benefício de natureza indenizatória que pode ser devido quando um acidente deixa uma sequela permanente que reduz a capacidade para o trabalho, observados os requisitos legais." },
+  { slug: "beneficio-negado", title: "Benefício negado", icon: FileSearch, short: "Entenda o motivo da decisão do INSS.", description: "Uma negativa do INSS pode ser examinada para entender a decisão e avaliar quais medidas administrativas ou judiciais são cabíveis." },
+  { slug: "planejamento-previdenciario", title: "Planejamento", icon: CalendarCheck, short: "Organize suas informações previdenciárias.", description: "A análise do histórico de trabalho e contribuições ajuda a compreender as possibilidades de aposentadoria e as informações que precisam ser conferidas." },
+];
