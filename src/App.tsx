@@ -12,7 +12,7 @@ import AboutPage from "./pages/About";
 import TeamPage from "./pages/Team";
 import ServicesPage from "./pages/Services";
 import ServiceDetail from "./pages/ServiceDetail";
-import ProcessPage from "./pages/Process";
+import ProcessPage, { AppointmentSteps } from "./pages/Process";
 import BlogPage from "./pages/Blog";
 import FAQPage from "./pages/FAQ";
 import ContactPage from "./pages/Contact";
@@ -22,7 +22,7 @@ import ScrollReveal from "./components/layout/ScrollReveal";
 import PageMetadata from "./components/layout/PageMetadata";
 
 function Home() {
-  return <><Hero /><Services /><About /><Questions /><Locations /><Social /></>;
+  return <><Hero /><Services /><About /><section className="iv-section iv-appointment-section"><div className="iv-container"><div className="iv-home-section-heading"><h2 className="iv-section-title">Seu atendimento, passo a passo.</h2></div><AppointmentSteps /></div></section><Questions /><Locations /><Social /></>;
 }
 
 export default function App() {

@@ -116,3 +116,12 @@ Referências para manutenção:
 - Não auditados: análise integral de segurança e dependências, verificação completa WCAG por usuários, Core Web Vitals em produção, entrega externa das páginas e cabeçalhos finais na Vercel, disponibilidade futura de links de terceiros, conformidade legal integral.
 
 - Auditoria das dependências: tentativa de `npm audit --omit=dev` excedeu o limite de tempo sem resultado; a análise de vulnerabilidades de dependências continua pendente.
+
+## Versão 5 — apresentação final
+
+- Guias individuais dos oito temas, com situações comuns, documentos úteis, respostas objetivas e links oficiais para leitura. Informações gerais, sem promessas de resultado.
+- Página inicial e páginas institucionais reescritas; etapas do atendimento com conteúdo concreto; sete dúvidas frequentes; página de conteúdos reorganizada. Mantida a identidade oficial e a navegação.
+- Removidos avisos internos da área pública. O mapa e o acesso direto ao perfil do Google permanecem disponíveis; os textos das avaliações dependem da integração oficial habilitada descrita acima.
+- **Apresentação independente:** execute `VITE_INDEXABLE=false VITE_PORTABLE_PREVIEW=true npm run build -- --outDir /tmp/iv-presentation-build` e `node scripts/pack-presentation.mjs /tmp/iv-presentation-build isabella-valoes-apresentacao.html`. Abra o HTML salvo diretamente no Chrome ou Edge. Todas as rotas, fontes e artes estão incluídas no arquivo. O mapa do Google e os links externos dependem de Internet. A prévia usa o mapa oficial e não consulta a API faturável.
+- Validação desta versão: lint e build aprovados, 19 rotas em 5 larguras, 5 testes do servidor de avaliações, interface de avaliações testada com fixtures em 4 larguras, 10 varreduras automatizadas de acessibilidade sem violações detectadas. A apresentação local foi testada no Chromium, inclusive navegação por benefícios, contato, menu mobile, WhatsApp e presença do iframe oficial; carregamento efetivo do mapa depende da conexão e das permissões do navegador.
+- Código pronto para implantação; a versão Vercel existente ainda não foi alterada por falta de acesso de escrita ao repositório e à hospedagem.

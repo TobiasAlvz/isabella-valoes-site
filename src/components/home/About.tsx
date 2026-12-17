@@ -9,10 +9,10 @@ export default function About() {
       <div>
         <p className="iv-overline">Sobre o escritório</p>
         <h2 className="iv-section-title">Direito perto de você.</h2>
-        <p className="iv-lead">Somos um escritório voltado ao Direito Previdenciário. Ouvimos sua história, analisamos sua situação e explicamos os próximos passos de forma clara.</p>
+        <p className="iv-lead">Por trás de cada benefício, existe uma história de vida. Na Isabella Valões Advocacia, você pode conversar sobre seu trabalho, sua saúde e suas dúvidas do INSS com uma equipe que atua em Direito Previdenciário.</p>
         <ul className="iv-about-points">
-          <li><MessageCircle aria-hidden="true" size={20} /> Atendimento com linguagem simples</li>
-          <li><Scale aria-hidden="true" size={20} /> Orientação individualizada</li>
+          <li><MessageCircle aria-hidden="true" size={20} /> Conversa em português claro</li>
+          <li><Scale aria-hidden="true" size={20} /> Análise do histórico e dos documentos</li>
           <li><MapPin aria-hidden="true" size={20} /> Presencial ou online</li>
         </ul>
         <a className="iv-text-link" href="/escritorio">Conheça o escritório <ArrowRight size={18} aria-hidden="true" /></a>

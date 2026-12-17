@@ -352,3 +352,20 @@ a.iv-review-name:hover { text-decoration: underline; }
   .iv-floating-whatsapp { width: 58px; height: 58px; right: max(13px, env(safe-area-inset-right)); bottom: max(13px, env(safe-area-inset-bottom)); }
 }
 @media (prefers-reduced-motion: reduce) { .iv-floating-whatsapp { transition: none; } .iv-floating-whatsapp:hover { transform: none; } }
+
+/* Presentation polish: helpful editorial pages, concise answers, and clear steps. */
+.iv-appointment-section { background: #fff; }
+.iv-appointment-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; list-style: none; padding: 0; margin: 25px 0 0; }
+.iv-appointment-steps li { background: #faf7f1; border: 1px solid #e1d6c6; border-radius: 9px; padding: clamp(20px, 3vw, 32px); }
+.iv-appointment-icon { display: inline-grid; place-items: center; width: 55px; height: 55px; border-radius: 50%; color: #865723; background: #efe2d0; margin-bottom: 16px; }
+.iv-appointment-steps h3 { font-family: var(--serif); font-size: 1.4rem; line-height: 1.25; margin: 4px 0 12px; }
+.iv-appointment-steps p { font-size: 1rem; line-height: 1.65; color: var(--muted); margin: 0; }
+.iv-guide-intro { border-top: 4px solid #c2935a; }
+.iv-guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0; }
+.iv-guide-card, .iv-guide-answer { background: #fff; border: 1px solid #e1d6c6; padding: clamp(20px, 3vw, 28px); border-radius: 9px; }
+.iv-guide-card h2, .iv-guide-answer h2 { font-family: var(--serif); font-size: 1.45rem; line-height: 1.3; margin: 0 0 15px; }
+.iv-guide-card ul { padding: 0; margin: 0; list-style: none; display: grid; gap: 12px; }
+.iv-guide-card li { display: flex; align-items: flex-start; gap: 10px; line-height: 1.6; }
+.iv-guide-card li svg { flex: none; color: #865723; margin-top: 4px; }
+.iv-guide-answer p { color: var(--muted); margin: 0 0 12px; line-height: 1.65; }
+@media (max-width: 720px) { .iv-appointment-steps, .iv-guide-grid { grid-template-columns: 1fr; } .iv-appointment-steps li { padding: 23px; } }

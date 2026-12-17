@@ -1,17 +1,22 @@
+import { MessageCircle, FileSearch, Compass } from "lucide-react";
 import ContactLink from "../components/ui/ContactLink";
 
 const steps = [
-  ["Entre em contato", "Conte brevemente a sua situação."],
-  ["Análise do caso", "A equipe orienta sobre as informações e documentos necessários."],
-  ["Orientação", "Conheça os próximos passos que podem ser avaliados."],
+  { title: "Conte sua história", text: "Pelo WhatsApp ou em uma de nossas unidades, explique o que aconteceu: seu trabalho, seu benefício ou a decisão do INSS.", icon: MessageCircle },
+  { title: "Separe os documentos", text: "O escritório orienta quais documentos são úteis para entender sua situação, como carteira de trabalho, extratos do INSS ou relatórios médicos.", icon: FileSearch },
+  { title: "Entenda seu próximo passo", text: "Depois da análise, você recebe orientação sobre os caminhos jurídicos possíveis e as etapas do atendimento.", icon: Compass },
 ];
+
+export function AppointmentSteps() {
+  return <ol className="iv-appointment-steps">{steps.map(({ title, text, icon: Icon }) => <li key={title}><span className="iv-appointment-icon"><Icon size={26} aria-hidden="true" /></span><h3>{title}</h3><p>{text}</p></li>)}</ol>;
+}
 
 export default function ProcessPage() {
   return <section className="iv-page iv-soft">
-    <div className="iv-container iv-narrow">
-      <h1 className="iv-page-title">Como funciona</h1>
-      <ol className="iv-steps">{steps.map(([title, text], i) => <li key={title}><span>{i + 1}</span><div><h2>{title}</h2><p>{text}</p></div></li>)}</ol>
-      <ContactLink />
+    <div className="iv-container">
+      <h1 className="iv-page-title">Seu atendimento, passo a passo.</h1>
+      <AppointmentSteps />
+      <div className="iv-actions"><ContactLink /><a href="/contato" className="iv-button iv-button-secondary">Ver unidades</a></div>
     </div>
   </section>;
 }

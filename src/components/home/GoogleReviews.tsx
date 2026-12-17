@@ -62,6 +62,10 @@ export default function GoogleReviews() {
 
   useEffect(() => {
     if (!requested) return;
+    if (import.meta.env.VITE_PORTABLE_PREVIEW === "true") {
+      const timer = window.setTimeout(() => setResult({ status: "disabled" }), 0);
+      return () => window.clearTimeout(timer);
+    }
     let active = true;
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 10_000);
@@ -93,7 +97,7 @@ export default function GoogleReviews() {
     {result?.status === "ok" ? <>
       <div className="iv-review-summary"><strong>{decimalFormat.format(result.rating)}</strong><Stars rating={result.rating} /><span>{numberFormat.format(result.total)} avaliações</span></div>
       {result.reviews.length > 0 ? <>
-        <p className="iv-review-order">Até 5 avaliações por relevância, na ordem fornecida pelo Google. Algumas avaliações sem identificação ou link de origem podem não ser exibidas.</p>
+        <p className="iv-review-order">Avaliações fornecidas pelo Google, ordenadas por relevância.</p>
         <div className="iv-review-grid">{result.reviews.map(review => <ReviewCard key={review.id} review={review} />)}</div>
       </> : <p className="iv-review-subtitle">Consulte os comentários no perfil oficial.</p>}
       <div className="iv-reviews-footnote"> <span className="iv-review-source" translate="no">Google Maps</span> · Avaliações não verificadas individualmente pelo Google. <a href="https://support.google.com/contributionpolicy/answer/7400114?hl=pt-BR" target="_blank" rel="noopener noreferrer">Política de conteúdo</a>.
@@ -110,8 +114,8 @@ export default function GoogleReviews() {
       <div id="google-map-panel" hidden={!mapVisible || !result}>
         {mapVisible && result && <iframe className="iv-google-embed" src={GOOGLE_MAP_EMBED} title="Google Maps — perfil Isabella Valões Advocacia em Serra Talhada" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />}
       </div>
-      {result?.status === "unavailable" && <p className="iv-review-subtitle" role="status">Os comentários não estão disponíveis aqui no momento. Consulte o perfil oficial.</p>}
-      {result?.status === "disabled" && <p className="iv-review-subtitle">Os comentários completos estão disponíveis no perfil do Google.</p>}
+      {result?.status === "unavailable" && <p className="iv-review-subtitle" role="status">Consulte todas as avaliações no perfil do Google Maps.</p>}
+      {result?.status === "disabled" && <p className="iv-review-subtitle">Consulte todas as avaliações no perfil do Google Maps.</p>}
     </div>}
   </section>;
 }

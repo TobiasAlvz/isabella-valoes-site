@@ -5,9 +5,9 @@ export default function Hero() {
   return <section className="iv-hero">
     <div className="iv-container iv-hero-grid">
       <div className="iv-hero-copy">
-        <p className="iv-overline">Direito Previdenciário · INSS</p>
+        <p className="iv-overline">Dra. Isabella Valões · OAB/PE 61.641</p>
         <h1>Seu direito,<br /><span>sem complicação.</span></h1>
-        <p className="iv-lead">Tem dúvidas sobre aposentadoria, BPC ou outro benefício do INSS? A gente explica os caminhos de forma simples.</p>
+        <p className="iv-lead">Trabalhou na roça ou na cidade? Está com dificuldade para receber um benefício do INSS? Conheça seus direitos.</p>
         <div className="iv-actions">
           <ContactLink />
           <a href="#atuacao" className="iv-button iv-button-secondary">Ver benefícios <ArrowDown size={18} aria-hidden="true" /></a>

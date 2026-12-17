@@ -12,8 +12,8 @@ export default function Social() {
     <div className="iv-container iv-social-panel">
       <div className="iv-social-copy">
         <p className="iv-overline"><Camera size={19} aria-hidden="true" /> Instagram</p>
-        <h2 className="iv-section-title" id="instagram-titulo">Informação que faz parte do seu dia.</h2>
-        <p className="iv-lead">Acompanhe nossas orientações, tire dúvidas sobre o INSS e conheça a rotina do escritório.</p>
+        <h2 className="iv-section-title" id="instagram-titulo">INSS no dia a dia.</h2>
+        <p className="iv-lead">Acompanhe as publicações e a rotina da Isabella Valões Advocacia no Instagram.</p>
         <a className="iv-button iv-button-secondary" href={contact.instagramUrl} target="_blank" rel="noopener noreferrer">{contact.instagram}<ArrowUpRight size={18} aria-hidden="true" /></a>
       </div>
       <div className="iv-highlight-grid" aria-label="Destaques do Instagram">
